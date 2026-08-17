@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Halfmoon Makhana — premium roasted makhana for everyday cravings.">
+<title>Halfmoon Makhana</title>
+<style>
+:root{
+  --ink:#2b211b;--muted:#75665b;--cream:#f8f2e9;--paper:#fffdf9;
+  --sand:#e9dac7;--brown:#6f4b36;--deep:#3c2b21;--line:#e7ddd1;
+  --accent:#a8784f;--success:#526b49;--danger:#9a4b3d;
+  --shadow:0 18px 50px rgba(58,42,31,.10);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.02em}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:var(--deep);color:#fff8ef;text-align:center;font-size:12px;padding:8px 14px;letter-spacing:.08em}
+.nav{position:sticky;top:0;z-index:20;background:rgba(248,242,233,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-size:25px;font-weight:700}
+.brand-mark{width:34px;height:34px;border:2px solid var(--brown);border-radius:50% 0 50% 50%;transform:rotate(-45deg);position:relative}
+.brand-mark:after{content:"";position:absolute;inset:6px;border:1px solid var(--brown);border-radius:50%}
+.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--brown)}
+.cartbtn{border:1px solid var(--brown);background:transparent;border-radius:999px;padding:10px 15px;color:var(--deep);font-weight:700}
+.cart-count{display:inline-grid;place-items:center;min-width:21px;height:21px;margin-left:5px;border-radius:50%;background:var(--brown);color:white;font-size:11px}
+.mobile-menu{display:none}
+.hero{padding:38px 0 60px}
+.hero-card{min-height:550px;border-radius:34px;overflow:hidden;position:relative;display:flex;align-items:flex-end;background:#d9c7b1 url('https://i.ibb.co/4gRXV87T/file-000000001e84820787c82a9221786148.png') center/cover no-repeat;box-shadow:var(--shadow)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,25,19,.68),rgba(35,25,19,.08) 68%),linear-gradient(0deg,rgba(35,25,19,.35),transparent 55%)}
+.hero-copy{position:relative;z-index:1;color:#fffaf2;padding:56px;max-width:650px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:16px;opacity:.9}
+.hero h1{font-size:clamp(48px,7vw,88px);line-height:.92}
+.hero p{font-size:18px;line-height:1.6;max-width:520px;margin:22px 0 28px;color:#fff4e9}
+.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;transition:.2s transform,.2s box-shadow,.2s background}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-light{background:#fffaf2;color:var(--deep)}
+.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.section-head p{color:var(--muted);max-width:570px;line-height:1.6}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+.filter{border:1px solid var(--line);background:var(--paper);padding:9px 14px;border-radius:999px;color:var(--muted)}
+.filter.active,.filter:hover{background:var(--deep);color:white;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;position:relative}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-img{aspect-ratio:1/1;background:#f2e9de;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;background:rgba(255,253,249,.9);padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.card-body{padding:16px}.card h3{font-size:20px;margin-bottom:6px}
+.card-desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:39px}
+.price{font-weight:900;color:var(--brown);font-size:18px;margin:12px 0}
+.size-pills{display:flex;flex-wrap:wrap;gap:6px}
+.size-pill{font-size:11px;background:#f1e7db;border-radius:999px;padding:6px 8px}
+.card-actions{display:flex;gap:8px;margin-top:14px}.card-actions .btn{flex:1;padding:11px 10px;font-size:13px}
+.btn-outline{background:transparent;border:1px solid var(--brown);color:var(--brown)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.story-box{background:var(--sand);border-radius:30px;padding:50px}
+.story h2{font-size:48px}.story p,.feature p{color:var(--muted);line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
+.feature b{display:block;margin:9px 0;font-family:Georgia,serif;font-size:19px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.size-box{padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}.size-box strong{font-size:23px}.size-box small{display:block;color:var(--muted);margin-top:6px}
+.cta{background:var(--deep);color:white;border-radius:30px;padding:55px;text-align:center}.cta p{color:#d8c9bb;max-width:600px;margin:14px auto 24px;line-height:1.7}
+footer{padding:45px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.page{padding:40px 0 80px}.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:50px}.gallery-main{background:var(--paper);border-radius:28px;overflow:hidden;border:1px solid var(--line)}.gallery-main img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}.thumbs{display:flex;gap:10px;margin-top:12px;overflow:auto}.thumb{width:76px;height:76px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--paper);flex:none}.thumb img{width:100%;height:100%;object-fit:cover}.detail-copy h1{font-size:48px}.detail-copy .lead{color:var(--muted);line-height:1.7}.variant-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.variant{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:12px;text-align:left}.variant.active{border:2px solid var(--brown)}.variant strong{display:block}.qty{display:flex;align-items:center;gap:10px;margin:20px 0}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper)}.qty span{min-width:30px;text-align:center;font-weight:800}
+.cart-layout{display:grid;grid-template-columns:1.4fr .7fr;gap:25px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px}.cart-item{display:grid;grid-template-columns:90px 1fr auto;gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.cart-item:last-child{border-bottom:0}.cart-item img{width:90px;height:90px;object-fit:cover;border-radius:14px;background:#f2e9de}.mini-controls{display:flex;align-items:center;gap:8px;margin-top:7px}.mini-controls button{border:1px solid var(--line);background:white;border-radius:8px;width:28px;height:28px}.summary-row{display:flex;justify-content:space-between;padding:10px 0}.total{font-size:22px;font-weight:900;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}.notice{padding:12px 14px;background:#f1e7db;border-radius:14px;color:var(--muted);font-size:13px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800}.field input,.field textarea{border:1px solid var(--line);background:#fffdfa;border-radius:13px;padding:13px;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--brown);box-shadow:0 0 0 3px rgba(168,120,79,.12)}
+.empty{text-align:center;padding:70px 20px;color:var(--muted)}.empty h2{color:var(--ink);margin-bottom:10px}
+.toast{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--deep);color:white;padding:14px 17px;border-radius:14px;box-shadow:var(--shadow);display:none;max-width:340px}.toast.show{display:block}
+.modal-backdrop{position:fixed;inset:0;background:rgba(28,20,15,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}.modal-backdrop.show{display:flex}.modal{background:var(--paper);border-radius:24px;padding:25px;width:min(520px,100%)}.modal h3{font-size:28px}.close{float:right;border:0;background:transparent;font-size:24px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.features,.sizes{grid-template-columns:repeat(2,1fr)}.story,.product-detail,.cart-layout{grid-template-columns:1fr}.hero-card{min-height:500px}.hero-copy{padding:34px}.links{display:none}.mobile-menu{display:block;border:0;background:transparent;font-size:22px}.navin{height:68px}.variant-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.card-body{padding:12px}.card h3{font-size:16px}.card-desc{font-size:12px}.card-actions{flex-direction:column}.hero-card{border-radius:22px;min-height:530px}.hero h1{font-size:51px}.hero-copy{padding:28px 23px}.section{padding:50px 0}.section-head{display:block}.features,.sizes,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.story-box{padding:30px}.story h2{font-size:38px}.detail-copy h1{font-size:38px}.cart-item{grid-template-columns:70px 1fr}.cart-item img{width:70px;height:70px}.cart-item>div:last-child{grid-column:2}.cta{padding:35px 20px}}
+</style>
+</head>
+<body>
+<div class="topbar">PREMIUM ROASTED MAKHANA • MADE FOR YOUR EVERYDAY CRUNCH</div>
+<nav class="nav"><div class="container navin">
+  <a href="#home" class="brand"><span class="brand-mark"></span>Halfmoon</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#why">Why Halfmoon</a></div>
+  <button class="cartbtn" onclick="go('#cart')">Cart <span id="cartCount" class="cart-count">0</span></button>
+</div></nav>
+
+<main id="app"></main>
+
+<footer><div class="container foot"><div><strong style="font-family:Georgia,serif;color:var(--ink)">Halfmoon Makhana</strong><br>Premium crunch, your way.</div><div>Orders are confirmed personally on WhatsApp. Shipping is discussed before confirmation.</div></div></footer>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ===================== CONFIG ===================== */
+const CONFIG = {
+  storeName: "Halfmoon Makhana",
+  tagline: "Half the moon. Full of crunch.",
+  currency: "₹",
+  whatsapp: "918448229624",
+  formspree: "https://formspree.io/f/mvkpalno",
+  cartKey: "halfmoon_cart"
+};
+
+/*
+  PRODUCT DATA
+  Each image below is one separate product, as supplied.
+  Product names/category/stock are intentionally editable here in one place.
+  Replace "Product 01" etc. with the exact pouch names if needed.
+*/
+const images = [
+"https://i.ibb.co/v4ngZFW9/file-000000009e308208911c39d2d3e437a9.png",
+"https://i.ibb.co/GQvtCg9V/file-000000003f0882089e88f2363f12d759.png",
+"https://i.ibb.co/DHvmPL6g/file-00000000431c820888bb1ad374547d36.png",
+"https://i.ibb.co/35LJqFxx/file-0000000097648208be1698b8e280292e.png",
+"https://i.ibb.co/nsDzftWY/file-00000000cac482078406d9ba61d3ff42.png",
+"https://i.ibb.co/J8Jx9VH/file-00000000db6882079d4fe0e22feb1c7d.png",
+"https://i.ibb.co/kV4Qm90V/file-00000000a8f08207a7e502bb4356fc15.png",
+"https://i.ibb.co/vx6csw3K/file-000000001a2c8211b6ff71f950622300.png",
+"https://i.ibb.co/3Y1g173X/file-0000000050ac82118e795f093275ff93.png",
+"https://i.ibb.co/RTCc2BHZ/file-0000000024fc82079cd73445620f528f.png",
+"https://i.ibb.co/q3pdbDbt/file-00000000642482119e9fe9446157dbf9.png",
+"https://i.ibb.co/vCd9cR0q/file-00000000e59c821180585308a5da3817.png",
+"https://i.ibb.co/DPrY331g/file-00000000a59c82069f614b8cb6816c34.png",
+"https://i.ibb.co/xt0yN6JP/file-00000000c0f48211a540420409352bc2.png",
+"https://i.ibb.co/DD9xR4Y2/file-00000000ca648208bcd7197de8e2aa46.png",
+"https://i.ibb.co/RkBwGPqm/file-0000000047588211bd13091273a05f39.png",
+"https://i.ibb.co/jZJ9Jr22/file-000000001fb88207a2e596ba9d89e20d.png",
+"https://i.ibb.co/5hDRGfhk/file-0000000013c482118fdd615b6c5bb863.png",
+"https://i.ibb.co/Qv0dWTyK/file-000000001c748211b804cb5300895d68.png",
+"https://i.ibb.co/FQxfdQH/file-00000000326482118300f72021d4019d.png",
+"https://i.ibb.co/ynq5YG2b/file-0000000060d4821191a2ad551aa3442b.png",
+"https://i.ibb.co/QjN8nHXs/file-00000000831c82068125f6edfb25c0eb.png",
+"https://i.ibb.co/x8cy4w1j/file-00000000e5848211a66b11beebce9ac5.png",
+"https://i.ibb.co/5x41FVzy/file-00000000b400820791634ae06161d19d.png",
+"https://i.ibb.co/39gRrjyv/file-00000000d5188211851ec891ba0edfc1.png",
+"https://i.ibb.co/RG483Ysn/file-0000000055bc821194979faa3e5eff1b.png"
+];
+
+const categories = ["All","Classic","Design Chaska","Vrat Friendly","Sweet","Combos"];
+const sizeOptions = [
+  {id:"10g",label:"10g",price:29,min:5,note:"Trial pack • minimum 5 packs total"},
+  {id:"25g",label:"25g",price:69,min:3,note:"Minimum 3 packs total"},
+  {id:"50g",label:"50g",price:149,min:1,note:"No minimum"},
+  {id:"100g",label:"100g Jar",price:290,min:1,note:"No minimum"}
+];
+
+const products = images.map((img,i)=>({
+  id:i+1,
+  name:`Halfmoon Makhana ${String(i+1).padStart(2,"0")}`,
+  price:149,
+  category:categories[(i%5)+1],
+  description:"Premium roasted makhana with a satisfying, light crunch.",
+  images:[img],
+  stock:true
+}));
+
+/* ===================== STATE ===================== */
+let cart = JSON.parse(localStorage.getItem(CONFIG.cartKey)||"[]");
+let currentCategory="All";
+let selectedSize = "50g";
+let detailQty = 1;
+
+function money(n){return CONFIG.currency+Number(n).toLocaleString("en-IN")}
+function saveCart(){localStorage.setItem(CONFIG.cartKey,JSON.stringify(cart));updateCartCount()}
+function cartCount(){return cart.reduce((s,x)=>s+x.qty,0)}
+function updateCartCount(){document.getElementById("cartCount").textContent=cartCount()}
+function go(hash){location.hash=hash}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function getProduct(id){return products.find(p=>p.id===Number(id))}
+function getVariant(p,sizeId){return sizeOptions.find(s=>s.id===sizeId)||sizeOptions[2]}
+
+/* Cart item key is product + size. */
+function addToCart(id,sizeId="50g",qty=1){
+  const p=getProduct(id); const size=getVariant(p,sizeId);
+  if(!p||!p.stock)return;
+  const key=`${id}-${size.id}`;
+  const existing=cart.find(x=>x.key===key);
+  if(existing) existing.qty+=qty;
+  else cart.push({key,id:p.id,name:p.name,size:size.id,sizeLabel:size.label,unitPrice:size.price,image:p.images[0],qty});
+  saveCart(); toast(`${p.name} added to cart.`);
+}
+function removeCart(key){cart=cart.filter(x=>x.key!==key);saveCart();render()}
+function changeQty(key,delta){
+  const x=cart.find(i=>i.key===key); if(!x)return;
+  x.qty+=delta;if(x.qty<1)removeCart(key);else saveCart();
+  render();
+}
+function isInCart(id){return cart.some(x=>x.id===id)}
+
+function cartTotals(){return {subtotal:cart.reduce((s,x)=>s+x.unitPrice*x.qty,0)}}
+
+/* Minimum rules are size-wise across flavours:
+   10g => total of all 10g flavours must be >=5
+   25g => total of all 25g flavours must be >=3
+*/
+function validateMinimums(){
+  const totals={};
+  cart.forEach(x=>totals[x.size]=(totals[x.size]||0)+x.qty);
+  if(totals["10g"] && totals["10g"]<5) return "10g trial packs: please add at least 5 packs total (flavours can be mixed).";
+  if(totals["25g"] && totals["25g"]<3) return "25g packs: please add at least 3 packs total (flavours can be mixed).";
+  return null;
+}
+
+/* ===================== RENDERING ===================== */
+function productCard(p){
+  const inCart=isInCart(p.id);
+  return `<article class="card">
+    <div class="card-img" onclick="go('#product/${p.id}')" style="cursor:pointer">
+      <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+      ${!p.stock?'<span class="badge">Out of Stock</span>':`<span class="badge">${p.category}</span>`}
+    </div>
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      <div class="card-desc">${p.description}</div>
+      <div class="size-pills">${sizeOptions.map(s=>`<span class="size-pill">${s.label} · ${money(s.price)}</span>`).join("")}</div>
+      <div class="card-actions">
+        <button class="btn btn-outline" onclick="go('#product/${p.id}')">View</button>
+        <button class="btn btn-dark" ${!p.stock?"disabled":""} onclick="quickAdd(${p.id})">${!p.stock?"Out of Stock":inCart?"In Cart ✓":"Add to Cart"}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function quickAdd(id){addToCart(id,"50g",1)}
+
+function renderHome(){
+  const shown=products.filter(p=>currentCategory==="All"||p.category===currentCategory);
+  return `<div id="home">
+    <section class="hero"><div class="container"><div class="hero-card"><div class="hero-overlay"></div>
+      <div class="hero-copy"><div class="kicker">Premium Indian snacking</div><h1>${CONFIG.tagline}</h1>
+      <p>Roasted makhana with a modern Halfmoon attitude — choose your flavour, choose your size, and build your own crunch.</p>
+      <a class="btn btn-light" href="#shop">Shop the collection</a></div>
+    </div></div></section>
+
+    <section class="section" id="shop"><div class="container">
+      <div class="section-head"><div><div class="kicker" style="color:var(--brown)">The collection</div><h2 style="font-size:44px">Find your crunch.</h2></div>
+      <p>From trial packs to 100g jars, build your order around the flavours you love. Mix flavours freely where minimum pack rules apply.</p></div>
+      <div class="filters">${categories.map(c=>`<button class="filter ${c===currentCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}</div>
+      <div class="grid">${shown.map(productCard).join("")}</div>
+    </div></section>
+
+    <section class="section" id="why"><div class="container">
+      <div class="section-head"><div><div class="kicker" style="color:var(--brown)">Why Halfmoon</div><h2 style="font-size:44px">Simple. Crunchy. Considered.</h2></div></div>
+      <div class="features">
+        <div class="feature"><div style="font-size:28px">◌</div><b>Light & crunchy</b><p>A satisfying snack designed for everyday cravings.</p></div>
+        <div class="feature"><div style="font-size:28px">✦</div><b>Flavour-first</b><p>Pick your flavour and size instead of settling for one fixed pack.</p></div>
+        <div class="feature"><div style="font-size:28px">◒</div><b>Trial friendly</b><p>Start with 10g trial packs and mix flavours to discover your favourites.</p></div>
+        <div class="feature"><div style="font-size:28px">♡</div><b>Personal confirmation</b><p>Every order is confirmed with you personally on WhatsApp.</p></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="story"><div class="container story">
+      <div class="story-box"><div class="kicker" style="color:var(--brown)">The Halfmoon idea</div><h2>A little different by design.</h2><p>Halfmoon is built around the small details that make snacking memorable — the crunch, the flavour, the pack you choose, and the feeling of discovering a favourite.</p><a href="#shop" class="btn btn-dark">Explore products</a></div>
+      <div><div class="kicker" style="color:var(--brown)">Choose your size</div><h2 style="font-size:44px">Try small. Stay for the crunch.</h2><p style="color:var(--muted);line-height:1.8">Our 10g and 25g packs let you build a mixed-flavour order. 50g gives you more of a favourite, while the 100g jar is made for proper stocking-up.</p>
+      <div class="sizes">${sizeOptions.map(s=>`<div class="size-box"><strong>${s.label}</strong><div style="color:var(--brown);font-weight:900;margin-top:7px">${money(s.price)}</div><small>${s.note}</small></div>`).join("")}</div></div>
+    </div></section>
+
+    <section class="section"><div class="container"><div class="cta"><div class="kicker">Ready when you are</div><h2 style="font-size:45px">Build your perfect Halfmoon box.</h2><p>Add your favourites to cart, send the order to us on WhatsApp, and we'll connect with you personally to confirm the order and shipping.</p><a href="#shop" class="btn btn-light">Start shopping</a></div></div></section>
+  </div>`;
+}
+function setCategory(c){currentCategory=c;render()}
+
+function renderProduct(id){
+  const p=getProduct(id); if(!p)return renderHome();
+  const related=products.filter(x=>x.category===p.category&&x.id!==p.id).slice(0,4);
+  return `<section class="page"><div class="container">
+    <div class="product-detail">
+      <div><div class="gallery-main"><img src="${p.images[0]}" alt="${p.name}"></div></div>
+      <div class="detail-copy"><div class="kicker" style="color:var(--brown)">${p.category}</div><h1>${p.name}</h1>
+      <p class="lead">${p.description}</p>
+      <h3 style="margin-top:25px">Choose your size</h3>
+      <div class="variant-grid">${sizeOptions.map(s=>`<button class="variant ${selectedSize===s.id?"active":""}" onclick="selectSize('${s.id}')"><strong>${s.label}</strong><span>${money(s.price)}</span><small style="display:block;color:var(--muted);margin-top:5px">${s.note}</small></button>`).join("")}</div>
+      <div class="qty"><button onclick="detailQty=Math.max(1,detailQty-1);render()">−</button><span>${detailQty}</span><button onclick="detailQty++;render()">+</button></div>
+      ${p.stock?`<button class="btn btn-dark" style="width:100%" onclick="addToCart(${p.id},'${selectedSize}',detailQty)">Add ${detailQty} × ${getVariant(p,selectedSize).label} to Cart</button>`:`<button class="btn" style="width:100%;background:#ddd;color:#777" disabled>Out of Stock</button>`}
+      <div class="notice" style="margin-top:15px">Shipping charges are not shown here. We'll confirm shipping and the final order with you personally on WhatsApp.</div>
+      </div>
+    </div>
+    ${related.length?`<div style="margin-top:70px"><h2 style="font-size:38px;margin-bottom:25px">You may also like</h2><div class="grid">${related.map(productCard).join("")}</div></div>`:""}
+  </div></section>`;
+}
+function selectSize(s){selectedSize=s;render()}
+
+function renderCart(){
+  if(!cart.length)return `<section class="page"><div class="container"><div class="empty"><h2>Your cart is waiting.</h2><p>Add a few flavours and build your Halfmoon order.</p><a class="btn btn-dark" href="#shop">Shop now</a></div></div></section>`;
+  const t=cartTotals(), min=validateMinimums();
+  return `<section class="page"><div class="container"><div class="section-head"><div><div class="kicker" style="color:var(--brown)">Your selection</div><h2 style="font-size:48px">Cart</h2></div></div>
+    ${min?`<div class="notice" style="margin-bottom:18px;border-left:4px solid var(--brown)">${min}</div>`:""}
+    <div class="cart-layout"><div class="panel">${cart.map(x=>`<div class="cart-item"><img src="${x.image}" alt="${x.name}"><div><strong>${x.name}</strong><div style="color:var(--muted);font-size:13px;margin-top:4px">${x.sizeLabel} · ${money(x.unitPrice)} each</div><div class="mini-controls"><button onclick="changeQty('${x.key}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${x.key}',1)">+</button><button onclick="removeCart('${x.key}')" style="margin-left:7px;width:auto;padding:0 8px;color:var(--danger)">Remove</button></div></div><strong>${money(x.unitPrice*x.qty)}</strong></div>`).join("")}</div>
+    <div class="panel"><h3 style="font-size:27px">Order summary</h3><div class="summary-row"><span>Items</span><strong>${cartCount()}</strong></div><div class="summary-row"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div><div class="notice">Shipping will be manually confirmed with you before the order is finalised.</div><div class="summary-row total"><span>Total before shipping</span><strong>${money(t.subtotal)}</strong></div><button class="btn btn-dark" style="width:100%;margin-top:18px" onclick="go('#checkout')">Proceed to checkout</button></div></div>
+  </div></section>`;
+}
+
+function renderCheckout(){
+  if(!cart.length)return `<section class="page"><div class="container"><div class="empty"><h2>Your cart is empty.</h2><a class="btn btn-dark" href="#shop">Shop products</a></div></div></section>`;
+  const t=cartTotals(), min=validateMinimums();
+  return `<section class="page"><div class="container"><div class="section-head"><div><div class="kicker" style="color:var(--brown)">Almost there</div><h2 style="font-size:48px">Checkout</h2></div></div>
+    ${min?`<div class="notice" style="margin-bottom:20px;border-left:4px solid var(--brown)">${min}</div>`:""}
+    <div class="cart-layout"><div class="panel"><form id="checkoutForm" onsubmit="submitOrder(event)">
+      <div class="form-grid">
+        <div class="field"><label>Full Name *</label><input name="name" required placeholder="Your full name"></div>
+        <div class="field"><label>WhatsApp / Mobile Number *</label><input name="phone" required inputmode="tel" placeholder="+91..."></div>
+        <div class="field full"><label>Full Address *</label><textarea name="address" required placeholder="House / Flat, Street, Area, City, State"></textarea></div>
+        <div class="field"><label>Pincode *</label><input name="pincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="110001"></div>
+        <div class="field"><label>Email (optional)</label><input type="email" name="email" placeholder="you@example.com"></div>
+        <div class="field full"><label>Order Notes (optional)</label><textarea name="notes" placeholder="Anything you'd like us to know?"></textarea></div>
+      </div>
+      <div class="notice" style="margin:18px 0">By placing this order request, you are asking Halfmoon Makhana to contact you for confirmation. Shipping and final payable amount will be confirmed personally.</div>
+      <button class="btn btn-dark" style="width:100%" ${min?"disabled title='Please meet the minimum pack quantity first'":""}>Place order request on WhatsApp</button>
+    </form></div>
+    <div class="panel"><h3 style="font-size:27px">Your order</h3>${cart.map(x=>`<div class="summary-row"><span>${x.name} · ${x.sizeLabel} × ${x.qty}</span><strong>${money(x.unitPrice*x.qty)}</strong></div>`).join("")}<div class="summary-row total"><span>Total before shipping</span><strong>${money(t.subtotal)}</strong></div><div class="notice">No online payment is collected on this website.</div></div></div>
+  </div></section>`;
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  const min=validateMinimums(); if(min){toast(min);return}
+  const form=e.target, data=new FormData(form), t=cartTotals();
+  const items=cart.map(x=>`${x.name} | ${x.sizeLabel} | Qty ${x.qty} | ${money(x.unitPrice*x.qty)}`).join("\\n");
+  const payload={
+    _subject:`New Halfmoon Makhana Order — ${data.get("name")}`,
+    name:data.get("name"),phone:data.get("phone"),address:data.get("address"),
+    pincode:data.get("pincode"),email:data.get("email")||"",notes:data.get("notes")||"",
+    order_items:items,subtotal:money(t.subtotal),shipping:"To be confirmed manually",
+    total_before_shipping:money(t.subtotal)
+  };
+  const msg=`🌙 HALFMOON MAKHANA — NEW ORDER REQUEST\\n\\n👤 Name: ${payload.name}\\n📱 Phone: ${payload.phone}\\n📍 Address: ${payload.address}\\n📮 Pincode: ${payload.pincode}\\n${payload.email?`✉️ Email: ${payload.email}\\n`:""}${payload.notes?`📝 Notes: ${payload.notes}\\n`:""}\\n🛒 ORDER\\n${items}\\n\\n💰 Total before shipping: ${payload.subtotal}\\n🚚 Shipping: To be confirmed\\n\\nPlease confirm my order.`;
+  try{
+    await fetch(CONFIG.formspree,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(payload)});
+  }catch(err){console.warn("Formspree backup failed",err)}
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+  cart=[];saveCart();
+  document.getElementById("app").innerHTML=`<section class="page"><div class="container"><div class="empty"><div style="font-size:50px">🌙</div><h2>Order request ready.</h2><p>Your WhatsApp window has been opened. Send the message to Halfmoon Makhana and we'll connect with you personally to confirm the order and shipping.</p><a class="btn btn-dark" href="#home">Back to home</a></div></div></section>`;
+}
+
+function render(){
+  updateCartCount();
+  const hash=location.hash||"#home";
+  if(hash.startsWith("#product/")) document.getElementById("app").innerHTML=renderProduct(hash.split("/")[1]);
+  else if(hash==="#cart") document.getElementById("app").innerHTML=renderCart();
+  else if(hash==="#checkout") document.getElementById("app").innerHTML=renderCheckout();
+  else document.getElementById("app").innerHTML=renderHome();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
